@@ -1,7 +1,7 @@
 import { createServerClient } from "@supabase/ssr";
 import { createClient as createSupabaseClient } from "@supabase/supabase-js";
 import { cookies } from "next/headers";
-import { Database } from "./schema";
+import { Database } from "@/lib/supabase/schema";
 
 /**
  * Especially important if using Fluid compute: Don't put this client in a
