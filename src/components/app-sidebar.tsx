@@ -66,11 +66,7 @@ const data = {
         variant: "destructive" as const,
       },
     },
-    {
-      title: "Signalements",
-      url: "#",
-      icon: IconFlag,
-    },
+
     {
       title: "Équipes",
       url: "/dashboard/teams",

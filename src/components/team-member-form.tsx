@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { useForm } from "react-hook-form";
+import { Controller, useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { Button } from "@/components/ui/button";
 import {
@@ -13,13 +13,11 @@ import {
   DialogTitle,
 } from "@/components/ui/dialog";
 import {
-  Form,
-  FormControl,
-  FormField,
-  FormItem,
-  FormLabel,
-  FormMessage,
-} from "@/components/ui/form";
+  Field,
+  FieldError,
+  FieldGroup,
+  FieldLabel,
+} from "@/components/ui/field";
 import { Input } from "@/components/ui/input";
 import {
   Select,
@@ -28,7 +26,16 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@/components/ui/select";
-import { TeamMember, CreateTeamMember, createTeamMemberSchema } from "@/types/teams";
+import { z } from "zod";
+import {
+  TeamMember,
+  CreateTeamMember,
+  createTeamMemberSchema,
+} from "@/types/teams";
+
+type TeamMemberFormData = Omit<CreateTeamMember, "status"> & {
+  status: "active" | "inactive";
+};
 
 interface TeamMemberFormProps {
   open: boolean;
@@ -49,8 +56,8 @@ export function TeamMemberForm({
 }: TeamMemberFormProps) {
   const [isLoading, setIsLoading] = useState(false);
 
-  const form = useForm<CreateTeamMember>({
-    resolver: zodResolver(createTeamMemberSchema),
+  const form = useForm<TeamMemberFormData>({
+    resolver: zodResolver(createTeamMemberSchema) as any,
     defaultValues: {
       name: member?.name || "",
       email: member?.email || "",
@@ -59,7 +66,7 @@ export function TeamMemberForm({
     },
   });
 
-  const handleSubmit = async (data: CreateTeamMember) => {
+  const handleSubmit = async (data: TeamMemberFormData) => {
     setIsLoading(true);
     try {
       await onSubmit(data);
@@ -79,96 +86,119 @@ export function TeamMemberForm({
           <DialogTitle>{title}</DialogTitle>
           <DialogDescription>{description}</DialogDescription>
         </DialogHeader>
-        <Form {...form}>
-          <form onSubmit={form.handleSubmit(handleSubmit)} className="space-y-4">
-            <FormField
-              control={form.control}
+        <form id="team-member-form" onSubmit={form.handleSubmit(handleSubmit)}>
+          <FieldGroup>
+            <Controller
               name="name"
-              render={({ field }) => (
-                <FormItem>
-                  <FormLabel>Nom complet</FormLabel>
-                  <FormControl>
-                    <Input placeholder="Jean Dupont" {...field} />
-                  </FormControl>
-                  <FormMessage />
-                </FormItem>
+              control={form.control}
+              render={({ field, fieldState }) => (
+                <Field data-invalid={fieldState.invalid}>
+                  <FieldLabel htmlFor="team-member-form-name">
+                    Nom complet
+                  </FieldLabel>
+                  <Input
+                    {...field}
+                    id="team-member-form-name"
+                    aria-invalid={fieldState.invalid}
+                    placeholder="Jean Dupont"
+                    autoComplete="off"
+                  />
+                  {fieldState.invalid && (
+                    <FieldError errors={[fieldState.error]} />
+                  )}
+                </Field>
               )}
             />
-            <FormField
-              control={form.control}
+            <Controller
               name="email"
-              render={({ field }) => (
-                <FormItem>
-                  <FormLabel>Email</FormLabel>
-                  <FormControl>
-                    <Input 
-                      type="email" 
-                      placeholder="jean.dupont@mallow.com" 
-                      {...field} 
-                    />
-                  </FormControl>
-                  <FormMessage />
-                </FormItem>
+              control={form.control}
+              render={({ field, fieldState }) => (
+                <Field data-invalid={fieldState.invalid}>
+                  <FieldLabel htmlFor="team-member-form-email">
+                    Email
+                  </FieldLabel>
+                  <Input
+                    {...field}
+                    id="team-member-form-email"
+                    type="email"
+                    aria-invalid={fieldState.invalid}
+                    placeholder="jean.dupont@mallow.com"
+                    autoComplete="email"
+                  />
+                  {fieldState.invalid && (
+                    <FieldError errors={[fieldState.error]} />
+                  )}
+                </Field>
               )}
             />
-            <FormField
-              control={form.control}
+            <Controller
               name="role"
-              render={({ field }) => (
-                <FormItem>
-                  <FormLabel>Rôle</FormLabel>
-                  <Select onValueChange={field.onChange} defaultValue={field.value}>
-                    <FormControl>
-                      <SelectTrigger>
-                        <SelectValue placeholder="Sélectionner un rôle" />
-                      </SelectTrigger>
-                    </FormControl>
+              control={form.control}
+              render={({ field, fieldState }) => (
+                <Field data-invalid={fieldState.invalid}>
+                  <FieldLabel htmlFor="team-member-form-role">Rôle</FieldLabel>
+                  <Select
+                    onValueChange={field.onChange}
+                    value={field.value}
+                    aria-invalid={fieldState.invalid}
+                  >
+                    <SelectTrigger id="team-member-form-role">
+                      <SelectValue placeholder="Sélectionner un rôle" />
+                    </SelectTrigger>
                     <SelectContent>
                       <SelectItem value="admin">Administrateur</SelectItem>
                       <SelectItem value="moderator">Modérateur</SelectItem>
                       <SelectItem value="viewer">Observateur</SelectItem>
                     </SelectContent>
                   </Select>
-                  <FormMessage />
-                </FormItem>
+                  {fieldState.invalid && (
+                    <FieldError errors={[fieldState.error]} />
+                  )}
+                </Field>
               )}
             />
-            <FormField
-              control={form.control}
+            <Controller
               name="status"
-              render={({ field }) => (
-                <FormItem>
-                  <FormLabel>Statut</FormLabel>
-                  <Select onValueChange={field.onChange} defaultValue={field.value}>
-                    <FormControl>
-                      <SelectTrigger>
-                        <SelectValue placeholder="Sélectionner un statut" />
-                      </SelectTrigger>
-                    </FormControl>
+              control={form.control}
+              render={({ field, fieldState }) => (
+                <Field data-invalid={fieldState.invalid}>
+                  <FieldLabel htmlFor="team-member-form-status">
+                    Statut
+                  </FieldLabel>
+                  <Select
+                    onValueChange={field.onChange}
+                    value={field.value}
+                    aria-invalid={fieldState.invalid}
+                  >
+                    <SelectTrigger id="team-member-form-status">
+                      <SelectValue placeholder="Sélectionner un statut" />
+                    </SelectTrigger>
                     <SelectContent>
                       <SelectItem value="active">Actif</SelectItem>
                       <SelectItem value="inactive">Inactif</SelectItem>
                     </SelectContent>
                   </Select>
-                  <FormMessage />
-                </FormItem>
+                  {fieldState.invalid && (
+                    <FieldError errors={[fieldState.error]} />
+                  )}
+                </Field>
               )}
             />
-            <DialogFooter>
-              <Button
-                type="button"
-                variant="outline"
-                onClick={() => onOpenChange(false)}
-                disabled={isLoading}
-              >
-                Annuler
-              </Button>
-              <Button type="submit" disabled={isLoading}>
-                {isLoading ? "Enregistrement..." : "Enregistrer"}
-              </Button>
-            </DialogFooter>
-          </form>
-        </Form>
+          </FieldGroup>
+        </form>
+        <DialogFooter>
+          <Button
+            type="button"
+            variant="outline"
+            onClick={() => onOpenChange(false)}
+            disabled={isLoading}
+          >
+            Annuler
+          </Button>
+          <Button type="submit" form="team-member-form" disabled={isLoading}>
+            {isLoading ? "Enregistrement..." : "Enregistrer"}
+          </Button>
+        </DialogFooter>
       </DialogContent>
     </Dialog>
   );

@@ -27,3 +27,4 @@ export const updateTeamMemberSchema = createTeamMemberSchema.partial().extend({
 });
 
 export type UpdateTeamMember = z.infer<typeof updateTeamMemberSchema>;
+
