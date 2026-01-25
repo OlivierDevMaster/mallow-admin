@@ -1,4 +1,4 @@
-import { ChartAreaInteractive } from "@/components/chart-area-interactive";
+import { ChartAreaInteractive } from "@/features/dashboard/components/appointment-chart";
 import { SectionCards } from "@/features/dashboard/components/section-cards";
 
 export default function Page() {
