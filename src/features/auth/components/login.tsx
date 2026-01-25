@@ -23,10 +23,14 @@ import {
 import { Input } from "@/components/ui/input";
 import { LoginFormData, loginSchema } from "@/types/auth";
 import { cn } from "@/lib/utils";
+import { createClient } from "@/lib/supabase/client";
+import { useRouter } from "next/navigation";
 
 export function Login() {
   const [isLoading, setIsLoading] = useState(false);
   const [showPassword, setShowPassword] = useState(false);
+  const [error, setError] = useState<string | null>(null);
+  const router = useRouter();
 
   const form = useForm<LoginFormData>({
     resolver: zodResolver(loginSchema),
@@ -39,9 +43,24 @@ export function Login() {
   const handleSubmit = async (data: LoginFormData) => {
     setIsLoading(true);
     try {
-      // TODO: Implement login logic
-      console.log("Login data:", data);
+      const supabase = createClient()
+      const { data: loginData, error } = await supabase.auth.signInWithPassword({
+        email: data.email,
+        password: data.password,
+      });
+      if (error) {
+        setError(error.message);
+        return;
+      }
+
+      if (loginData.user?.user_metadata?.signupFor === "admin") {
+        router.push("/dashboard");
+      } else {
+        setError("Vous n'avez pas accès à cette application.");
+        return;
+      }
     } catch (error) {
+      setError("Une erreur est survenue lors de la connexion.");
       console.error("Error logging in:", error);
     } finally {
       setIsLoading(false);
