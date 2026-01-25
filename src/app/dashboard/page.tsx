@@ -1,10 +1,5 @@
 import { ChartAreaInteractive } from "@/components/chart-area-interactive";
-import { DataTable } from "@/components/data-table";
-import { SectionCards } from "@/components/section-cards";
-
-import data from "./data.json";
-import LatestReportings from "@/components/latest-reportings";
-import LatestServiceRequests from "@/components/latest-service-requests";
+import { SectionCards } from "@/features/dashboard/components/section-cards";
 
 export default function Page() {
   return (
@@ -13,14 +8,6 @@ export default function Page() {
       <SectionCards />
       <div className="px-4 lg:px-6">
         <ChartAreaInteractive />
-      </div>
-      <div className="grid grid-cols-5 px-6 gap-4 w-full">
-        <div className="col-span-3">
-          <LatestReportings />
-        </div>
-        <div className="col-span-2">
-          <LatestServiceRequests />
-        </div>
       </div>
     </div>
   );

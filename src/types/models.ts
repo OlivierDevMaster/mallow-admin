@@ -32,14 +32,14 @@ export type ReportUpdate = TablesUpdate<"reports">;
 export type User = Tables<"users">;
 
 // Metrics
-export interface MetricValue {
+export type MetricValue = {
   value: number;
   changePercentage: number;
-}
+};
 
-export interface Metrics {
+export type Metrics = {
   bookings: MetricValue;
   institutes: MetricValue;
   clients: MetricValue;
   revenues: MetricValue;
-}
+};

@@ -1,3 +1,5 @@
+"use client";
+
 import {
   IconCalendarCheck,
   IconCurrencyEuro,
@@ -17,11 +19,29 @@ import {
   CardTitle,
 } from "@/components/ui/card";
 import { Building2 } from "lucide-react";
+import { useGetMetrics } from "../hooks/queries";
+
+function getChangeSign(value: number) {
+  if (value > 0) return "+";
+  if (value < 0) return "-";
+  return null;
+}
+
+function getChangeText(value: number) {
+  if (value > 0) return getChangeSign(value) + value.toString();
+  if (value < 0) return getChangeSign(value) + Math.abs(value).toString();
+  return "—";
+}
 
 export function SectionCards() {
+  const { data, isLoading, error } = useGetMetrics();
+
+  if (isLoading) return <div>Loading...</div>;
+  if (error) return <div>Error: {error.message}</div>;
+
   return (
     <div className="px-6">
-      <div className="*:data-[slot=card]:border-none *:data-[slot=card]:rounded-3xl *:data-[slot=card]:bg-white *:data-[slot=card]:to-card dark:*:data-[slot=card]:bg-card grid grid-cols-1 gap-4 *:data-[slot=card]:shadow-sm @xl/main:grid-cols-2 @5xl/main:grid-cols-4">
+      <div className="*:data-[slot=card]:border-none *:data-[slot=card]:rounded-3xl *:data-[slot=card]:bg-white *:data-[slot=card]:to-card dark:*:data-[slot=card]:bg-card grid grid-cols-1 gap-4 *:data-[slot=card]:shadow-sm @xl/main:grid-cols-2 @5xl/main:grid-cols-3">
         <Card className="@container/card  gap-4">
           <CardHeader>
             <CardDescription className="flex items-center justify-between">
@@ -31,12 +51,13 @@ export function SectionCards() {
               </span>
             </CardDescription>
             <CardTitle className="text-2xl font-semibold tabular-nums @[250px]/card:text-3xl">
-              $1,250.00
+              {data?.bookings?.value}
             </CardTitle>
           </CardHeader>
           <CardFooter className="flex-col items-start text-sm">
             <div className="line-clamp-1 flex gap-2 font-medium text-gray-600">
-              +2.5% par rapport au mois dernier
+              {getChangeText(data?.bookings?.changePercentage ?? 0)}% par
+              rapport au mois dernier
             </div>
           </CardFooter>
         </Card>
@@ -51,12 +72,13 @@ export function SectionCards() {
               </CardDescription>
             </CardDescription>
             <CardTitle className="text-2xl font-semibold tabular-nums @[250px]/card:text-3xl">
-              1,234
+              {data?.institutes?.value}
             </CardTitle>
           </CardHeader>
           <CardFooter className="flex-col items-start text-sm">
             <div className="line-clamp-1 flex gap-2 font-medium text-gray-600">
-              +2.5% par rapport au mois dernier
+              {getChangeText(data?.institutes?.changePercentage ?? 0)}% par
+              rapport au mois dernier
             </div>
           </CardFooter>
         </Card>
@@ -69,16 +91,17 @@ export function SectionCards() {
               </span>
             </CardDescription>
             <CardTitle className="text-2xl font-semibold tabular-nums @[250px]/card:text-3xl">
-              45,678
+              {data?.clients?.value}
             </CardTitle>
           </CardHeader>
           <CardFooter className="flex-col items-start text-sm">
             <div className="line-clamp-1 flex gap-2 font-medium text-gray-600">
-              +2.5% par rapport au mois dernier
+              {getChangeText(data?.clients?.changePercentage ?? 0)}% par rapport
+              au mois dernier
             </div>
           </CardFooter>
         </Card>
-        <Card className="@container/card gap-4">
+        {/* <Card className="@container/card gap-4">
           <CardHeader>
             <CardDescription className="flex items-center justify-between">
               <span>Revenues</span>
@@ -87,15 +110,16 @@ export function SectionCards() {
               </span>
             </CardDescription>
             <CardTitle className="text-2xl font-semibold tabular-nums @[250px]/card:text-3xl">
-              4.5%
+              {data?.revenues?.value}%
             </CardTitle>
           </CardHeader>
           <CardFooter className="flex-col items-start text-sm">
             <div className="line-clamp-1 flex gap-2 font-medium text-gray-600">
-              +2.5% par rapport au mois dernier
+              {getChangeText(data?.revenues?.changePercentage ?? 0)}% par
+              rapport au mois dernier
             </div>
           </CardFooter>
-        </Card>
+        </Card> */}
       </div>
     </div>
   );

@@ -1,6 +1,6 @@
 import { createServiceRoleClient } from "@/lib/supabase/server";
 
-interface MetricsData {
+type MetricsData = {
   currentBookings: number;
   previousBookings: number;
   currentInstitutes: number;
@@ -9,7 +9,7 @@ interface MetricsData {
   previousClients: number;
   currentRevenues: number;
   previousRevenues: number;
-}
+};
 
 export async function getMetricsData(): Promise<MetricsData> {
   const supabase = createServiceRoleClient();
@@ -93,4 +93,3 @@ export async function getMetricsData(): Promise<MetricsData> {
     previousRevenues,
   };
 }
-
