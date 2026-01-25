@@ -1,5 +1,5 @@
 import { createServiceRoleClient } from "@/lib/supabase/server";
-import type { Report, ReportInsert, ReportUpdate } from "@/types/models";
+import type { Report, ReportUpdate } from "@/types/models";
 import { NextResponse, type NextRequest } from "next/server";
 
 export async function GET(request: NextRequest) {
@@ -34,7 +34,7 @@ export async function GET(request: NextRequest) {
       if (!isNaN(offsetNum) && offsetNum >= 0) {
         query = query.range(
           offsetNum,
-          offsetNum + (limit ? parseInt(limit, 10) - 1 : 9)
+          offsetNum + (limit ? parseInt(limit, 10) - 1 : 9),
         );
       }
     }
@@ -52,38 +52,13 @@ export async function GET(request: NextRequest) {
         data: data as Report[],
         count: count ?? 0,
       },
-      { status: 200 }
+      { status: 200 },
     );
   } catch (error) {
     console.error("Error fetching reports:", error);
     return NextResponse.json(
       { error: "Internal server error" },
-      { status: 500 }
-    );
-  }
-}
-
-export async function POST(request: NextRequest) {
-  try {
-    const supabase = createServiceRoleClient();
-    const body = (await request.json()) as ReportInsert;
-
-    const { data, error } = await supabase
-      .from("reports")
-      .insert(body)
-      .select()
-      .single();
-
-    if (error) {
-      return NextResponse.json({ error: error.message }, { status: 400 });
-    }
-
-    return NextResponse.json({ data: data as Report }, { status: 201 });
-  } catch (error) {
-    console.error("Error creating report:", error);
-    return NextResponse.json(
-      { error: "Internal server error" },
-      { status: 500 }
+      { status: 500 },
     );
   }
 }
@@ -97,7 +72,7 @@ export async function PATCH(request: NextRequest) {
     if (!id) {
       return NextResponse.json(
         { error: "Report ID is required" },
-        { status: 400 }
+        { status: 400 },
       );
     }
 
@@ -122,7 +97,7 @@ export async function PATCH(request: NextRequest) {
     console.error("Error updating report:", error);
     return NextResponse.json(
       { error: "Internal server error" },
-      { status: 500 }
+      { status: 500 },
     );
   }
 }
@@ -136,7 +111,7 @@ export async function DELETE(request: NextRequest) {
     if (!id) {
       return NextResponse.json(
         { error: "Report ID is required" },
-        { status: 400 }
+        { status: 400 },
       );
     }
 
@@ -148,13 +123,13 @@ export async function DELETE(request: NextRequest) {
 
     return NextResponse.json(
       { message: "Report deleted successfully" },
-      { status: 200 }
+      { status: 200 },
     );
   } catch (error) {
     console.error("Error deleting report:", error);
     return NextResponse.json(
       { error: "Internal server error" },
-      { status: 500 }
+      { status: 500 },
     );
   }
 }

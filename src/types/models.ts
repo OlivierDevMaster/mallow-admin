@@ -25,7 +25,6 @@ export type ServiceCategoryRequestUpdate =
 
 // Reports
 export type Report = Tables<"reports">;
-export type ReportInsert = TablesInsert<"reports">;
 export type ReportUpdate = TablesUpdate<"reports">;
 
 // Users
