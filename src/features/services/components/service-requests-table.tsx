@@ -55,24 +55,33 @@ import { DraggableRow } from "./draggable-row";
 import { TablePagination } from "./table-pagination";
 import { TableToolbar } from "./table-toolbar";
 import type { ServiceCategoryRequest } from "../types";
+import { ServiceCategoryRequestUpdate } from "@/types/models";
+import { RequestStatus } from "@/features/category-requests/apis/requests";
 
 interface ServiceRequestsTableProps {
   data: ServiceCategoryRequest[];
-  onUpdate?: (id: string, data: { name?: string; description?: string | null; status?: string }) => Promise<ServiceCategoryRequest>;
+  onUpdate?: (id: string, data: ServiceCategoryRequestUpdate) => Promise<void>;
   onDelete?: (id: string) => Promise<void>;
+  status?: RequestStatus;
+  onStatusChange: (status?: RequestStatus) => void;
+  isLoading: boolean;
 }
 
 export function ServiceRequestsTable({
   data: initialData,
   onUpdate,
   onDelete,
+  status,
+  onStatusChange,
+  isLoading,
 }: ServiceRequestsTableProps) {
   const [data, setData] = React.useState(() => initialData);
-  
+
   // Sync data with initialData prop
   React.useEffect(() => {
     setData(initialData);
   }, [initialData]);
+
   const [rowSelection, setRowSelection] = React.useState({});
   const [columnVisibility, setColumnVisibility] =
     React.useState<VisibilityState>({});
@@ -312,74 +321,69 @@ export function ServiceRequestsTable({
       defaultValue="outline"
       className="w-full flex-col justify-start gap-6"
     >
-      <TableToolbar table={table} />
-      <TabsContent
-        value="outline"
-        className="relative flex flex-col gap-4 overflow-auto"
-      >
-        <div className="overflow-hidden rounded-lg border">
-          <DndContext
-            collisionDetection={closestCenter}
-            modifiers={[restrictToVerticalAxis]}
-            onDragEnd={handleDragEnd}
-            sensors={sensors}
-            id={sortableId}
-          >
-            <Table>
-              <TableHeader className="bg-muted sticky top-0 z-10">
-                {table.getHeaderGroups().map((headerGroup) => (
-                  <TableRow key={headerGroup.id}>
-                    {headerGroup.headers.map((header) => {
-                      return (
-                        <TableHead key={header.id} colSpan={header.colSpan}>
-                          {header.isPlaceholder
-                            ? null
-                            : flexRender(
-                                header.column.columnDef.header,
-                                header.getContext()
-                              )}
-                        </TableHead>
-                      );
-                    })}
-                  </TableRow>
-                ))}
-              </TableHeader>
-              <TableBody className="**:data-[slot=table-cell]:first:w-8">
-                {table.getRowModel().rows?.length ? (
-                  <SortableContext
-                    items={dataIds}
-                    strategy={verticalListSortingStrategy}
-                  >
-                    {table.getRowModel().rows.map((row) => (
-                      <DraggableRow key={row.id} row={row} />
-                    ))}
-                  </SortableContext>
-                ) : (
-                  <TableRow>
-                    <TableCell
-                      colSpan={columns.length}
-                      className="h-24 text-center"
+      <TableToolbar
+        table={table}
+        status={status}
+        onStatusChange={onStatusChange}
+      />
+      {isLoading ? (
+        <div>Chargement...</div>
+      ) : (
+        <>
+          <div className="overflow-hidden rounded-lg border">
+            <DndContext
+              collisionDetection={closestCenter}
+              modifiers={[restrictToVerticalAxis]}
+              onDragEnd={handleDragEnd}
+              sensors={sensors}
+              id={sortableId}
+            >
+              <Table>
+                <TableHeader className="bg-muted sticky top-0 z-10">
+                  {table.getHeaderGroups().map((headerGroup) => (
+                    <TableRow key={headerGroup.id}>
+                      {headerGroup.headers.map((header) => {
+                        return (
+                          <TableHead key={header.id} colSpan={header.colSpan}>
+                            {header.isPlaceholder
+                              ? null
+                              : flexRender(
+                                  header.column.columnDef.header,
+                                  header.getContext()
+                                )}
+                          </TableHead>
+                        );
+                      })}
+                    </TableRow>
+                  ))}
+                </TableHeader>
+                <TableBody className="**:data-[slot=table-cell]:first:w-8">
+                  {table.getRowModel().rows?.length ? (
+                    <SortableContext
+                      items={dataIds}
+                      strategy={verticalListSortingStrategy}
                     >
-                      Aucun résultat.
-                    </TableCell>
-                  </TableRow>
-                )}
-              </TableBody>
-            </Table>
-          </DndContext>
-        </div>
-        <TablePagination table={table} />
-      </TabsContent>
-      <TabsContent value="analytics" className="flex flex-col px-4 lg:px-6">
-        <div className="aspect-video w-full flex-1 rounded-lg border border-dashed"></div>
-      </TabsContent>
-      <TabsContent value="performance" className="flex flex-col px-4 lg:px-6">
-        <div className="aspect-video w-full flex-1 rounded-lg border border-dashed"></div>
-      </TabsContent>
-      <TabsContent value="documents" className="flex flex-col px-4 lg:px-6">
-        <div className="aspect-video w-full flex-1 rounded-lg border border-dashed"></div>
-      </TabsContent>
-
+                      {table.getRowModel().rows.map((row) => (
+                        <DraggableRow key={row.id} row={row} />
+                      ))}
+                    </SortableContext>
+                  ) : (
+                    <TableRow>
+                      <TableCell
+                        colSpan={columns.length}
+                        className="h-24 text-center"
+                      >
+                        Aucun résultat.
+                      </TableCell>
+                    </TableRow>
+                  )}
+                </TableBody>
+              </Table>
+            </DndContext>
+          </div>
+          <TablePagination table={table} />
+        </>
+      )}
       <RequestSheet
         open={sheetOpen}
         onOpenChange={setSheetOpen}
@@ -388,7 +392,6 @@ export function ServiceRequestsTable({
         onEditModeChange={setIsEditMode}
         onUpdate={handleUpdate}
       />
-
       <DeleteRequestDialog
         open={deleteDialogOpen}
         onOpenChange={setDeleteDialogOpen}

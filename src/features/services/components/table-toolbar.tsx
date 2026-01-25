@@ -20,18 +20,29 @@ import {
 } from "@/components/ui/select";
 import { TabsList, TabsTrigger } from "@/components/ui/tabs";
 import type { Table } from "@tanstack/react-table";
+import { RequestStatus } from "@/features/category-requests/apis/requests";
 
 interface TableToolbarProps<TData> {
   table: Table<TData>;
+  status?: RequestStatus;
+  onStatusChange: (status?: RequestStatus) => void;
 }
 
-export function TableToolbar<TData>({ table }: TableToolbarProps<TData>) {
+export function TableToolbar<TData>({
+  table,
+  status,
+  onStatusChange,
+}: TableToolbarProps<TData>) {
   return (
     <div className="flex items-center justify-between">
       <Label htmlFor="view-selector" className="sr-only">
         Vue
       </Label>
-      <Select defaultValue="outline">
+      <Select
+        defaultValue="all"
+        value={status ?? "all"}
+        onValueChange={(value) => onStatusChange(value as RequestStatus)}
+      >
         <SelectTrigger
           className="flex w-fit @4xl/main:hidden"
           size="sm"
@@ -40,21 +51,31 @@ export function TableToolbar<TData>({ table }: TableToolbarProps<TData>) {
           <SelectValue placeholder="Sélectionner une vue" />
         </SelectTrigger>
         <SelectContent>
-          <SelectItem value="outline">Toutes les demandes</SelectItem>
-          <SelectItem value="analytics">En attente</SelectItem>
-          <SelectItem value="performance">Approuvées</SelectItem>
-          <SelectItem value="documents">Rejetées</SelectItem>
+          <SelectItem value="all">Toutes les demandes</SelectItem>
+          <SelectItem value="pending">En attente</SelectItem>
+          <SelectItem value="approved">Approuvées</SelectItem>
+          <SelectItem value="rejected">Rejetées</SelectItem>
         </SelectContent>
       </Select>
       <TabsList className="**:data-[slot=badge]:bg-muted-foreground/30 hidden **:data-[slot=badge]:size-5 **:data-[slot=badge]:rounded-full **:data-[slot=badge]:px-1 @4xl/main:flex">
-        <TabsTrigger value="outline">Toutes les demandes</TabsTrigger>
-        <TabsTrigger value="analytics">
+        <TabsTrigger value="all" onClick={() => onStatusChange(undefined)}>
+          Toutes les demandes
+        </TabsTrigger>
+        <TabsTrigger value="pending" onClick={() => onStatusChange("pending")}>
           En attente <Badge variant="secondary">8</Badge>
         </TabsTrigger>
-        <TabsTrigger value="performance">
+        <TabsTrigger
+          value="approved"
+          onClick={() => onStatusChange("approved")}
+        >
           Approuvées <Badge variant="secondary">6</Badge>
         </TabsTrigger>
-        <TabsTrigger value="documents">Rejetées</TabsTrigger>
+        <TabsTrigger
+          value="rejected"
+          onClick={() => onStatusChange("rejected")}
+        >
+          Rejetées
+        </TabsTrigger>
       </TabsList>
       <div className="flex items-center gap-2">
         <DropdownMenu>

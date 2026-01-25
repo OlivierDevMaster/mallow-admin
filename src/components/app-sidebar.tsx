@@ -51,7 +51,7 @@ const data = {
     },
     {
       title: "Signalements",
-      url: "/dashboard/signalements",
+      url: "/dashboard/reports",
       icon: IconReport,
       badge: {
         count: 8, // Count of "En attente" status items
@@ -70,7 +70,7 @@ const data = {
     {
       title: "Filtres",
       url: "/dashboard/filters",
-      icon: IconFilter
+      icon: IconFilter,
     },
 
     {
