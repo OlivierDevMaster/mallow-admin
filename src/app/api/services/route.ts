@@ -8,6 +8,21 @@ import * as repository from "@/repositories/service-categories.repository";
 export async function GET(request: NextRequest) {
   try {
     const { searchParams } = new URL(request.url);
+    const id = searchParams.get("id");
+
+    // If ID is provided, return single category
+    if (id) {
+      const category = await repository.getServiceCategoryById(id);
+      if (!category) {
+        return NextResponse.json(
+          { error: "Service category not found" },
+          { status: 404 }
+        );
+      }
+      return NextResponse.json({ data: category }, { status: 200 });
+    }
+
+    // Otherwise, return list of categories
     const limit = searchParams.get("limit");
     const offset = searchParams.get("offset");
 

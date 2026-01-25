@@ -9,6 +9,7 @@ import {
   IconFileAi,
   IconFileDescription,
   IconFileWord,
+  IconFilter,
   IconFlag,
   IconFolder,
   IconHelp,
@@ -59,12 +60,17 @@ const data = {
     },
     {
       title: "Demandes",
-      url: "/dashboard/service-categories",
+      url: "/dashboard/requests",
       icon: IconMailDown,
       badge: {
         count: 5, // Count of "pending" status items
         variant: "destructive" as const,
       },
+    },
+    {
+      title: "Filtres",
+      url: "/dashboard/filters",
+      icon: IconFilter
     },
 
     {
