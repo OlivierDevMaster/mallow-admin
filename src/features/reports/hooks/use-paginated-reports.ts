@@ -34,3 +34,13 @@ export function usePaginatedReports() {
     setSearchQuery,
   };
 }
+
+export function usePendingReportsCount() {
+  const { data } = useReports({
+    status: "pending",
+    limit: 1,
+    offset: 0,
+  });
+
+  return data?.count || 0;
+}

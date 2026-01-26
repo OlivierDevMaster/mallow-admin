@@ -18,6 +18,16 @@ export function useRequests(params: GetRequestsParams) {
   });
 }
 
+export function usePendingRequestsCount() {
+  const { data } = useRequests({
+    status: "pending",
+    limit: 1,
+    offset: 0,
+  });
+
+  return data?.length || 0;
+}
+
 export function useUpdateRequest() {
   const queryClient = useQueryClient();
 

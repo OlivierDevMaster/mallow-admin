@@ -13,14 +13,12 @@ export type GetRequestsParams = {
 };
 
 export async function fetchRequests(
-  params?: GetRequestsParams
+  params?: GetRequestsParams,
 ): Promise<ServiceCategoryRequest[]> {
   const searchParams = new URLSearchParams();
   if (params?.status) searchParams.set("status", params.status);
   if (params?.limit) searchParams.set("limit", params.limit.toString());
   if (params?.offset) searchParams.set("offset", params.offset.toString());
-
-  console.log("calling...");
 
   const url = `/api/requests${
     searchParams.toString() ? `?${searchParams.toString()}` : ""
@@ -33,7 +31,7 @@ export async function fetchRequests(
 
 export async function updateRequest(
   id: string,
-  data: ServiceCategoryRequestUpdate
+  data: ServiceCategoryRequestUpdate,
 ) {
   const response = await fetch(`/api/requests?id=${id}`, {
     method: "PATCH",

@@ -1,31 +1,13 @@
 "use client";
 
-import * as React from "react";
 import {
-  IconCamera,
-  IconChartBar,
   IconDashboard,
-  IconDatabase,
-  IconFileAi,
-  IconFileDescription,
-  IconFileWord,
   IconFilter,
-  IconFlag,
-  IconFolder,
-  IconHelp,
-  IconHome,
-  IconInnerShadowTop,
-  IconListDetails,
   IconMailDown,
   IconReport,
-  IconSearch,
-  IconSettings,
-  IconUsers,
 } from "@tabler/icons-react";
 
-import { NavDocuments } from "@/components/nav-documents";
 import { NavMain } from "@/components/nav-main";
-import { NavSecondary } from "@/components/nav-secondary";
 import { NavUser } from "@/components/nav-user";
 import {
   Sidebar,
@@ -36,46 +18,61 @@ import {
   SidebarMenuButton,
   SidebarMenuItem,
 } from "@/components/ui/sidebar";
-
-const data = {
-  user: {
-    name: "shadcn",
-    email: "m@example.com",
-    avatar: "/avatars/shadcn.jpg",
-  },
-  navMain: [
-    {
-      title: "Tableau de bord",
-      url: "/dashboard",
-      icon: IconDashboard,
-    },
-    {
-      title: "Signalements",
-      url: "/dashboard/reports",
-      icon: IconReport,
-      badge: {
-        count: 8, // Count of "En attente" status items
-        variant: "destructive" as const,
-      },
-    },
-    {
-      title: "Demandes",
-      url: "/dashboard/requests",
-      icon: IconMailDown,
-      badge: {
-        count: 5, // Count of "pending" status items
-        variant: "destructive" as const,
-      },
-    },
-    {
-      title: "Filtres",
-      url: "/dashboard/filters",
-      icon: IconFilter,
-    },
-  ],
-};
+import { usePendingReportsCount } from "@/features/reports/hooks/use-paginated-reports";
+import { usePendingRequestsCount } from "@/features/category-requests/hooks/queries";
+import { useMemo } from "react";
 
 export function AppSidebar({ ...props }: React.ComponentProps<typeof Sidebar>) {
+  const pendingReports = usePendingReportsCount();
+  const pendingRequests = usePendingRequestsCount();
+
+  const data = useMemo(
+    () => ({
+      user: {
+        name: "shadcn",
+        email: "m@example.com",
+        avatar: "/avatars/shadcn.jpg",
+      },
+      navMain: [
+        {
+          title: "Tableau de bord",
+          url: "/dashboard",
+          icon: IconDashboard,
+        },
+        {
+          title: "Signalements",
+          url: "/dashboard/reports",
+          icon: IconReport,
+          badge:
+            pendingReports > 0
+              ? {
+                  count: pendingReports,
+                  variant: "destructive" as const,
+                }
+              : undefined,
+        },
+        {
+          title: "Demandes",
+          url: "/dashboard/requests",
+          icon: IconMailDown,
+          badge:
+            pendingRequests > 0
+              ? {
+                  count: pendingRequests, // Count of "pending" status items
+                  variant: "destructive" as const,
+                }
+              : undefined,
+        },
+        {
+          title: "Filtres",
+          url: "/dashboard/filters",
+          icon: IconFilter,
+        },
+      ],
+    }),
+    [pendingReports, pendingRequests],
+  );
+
   return (
     <Sidebar collapsible="offcanvas" {...props}>
       <SidebarHeader>
