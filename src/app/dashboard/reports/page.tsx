@@ -17,8 +17,8 @@ import { Report } from "@/types/models";
 import { GetReportsParams } from "@/features/reports/apis";
 import { usePaginatedReports } from "@/features/reports/hooks/use-paginated-reports";
 import DeleteReportsDialog from "@/features/reports/components/delete-reports-dialog";
-import ReportsTable from "./reports-table";
-import ReportPagination from "./report-pagination";
+import ReportsTable from "@/features/reports/components/reports-table";
+import ReportPagination from "@/features/reports/components/report-pagination";
 
 export default function ReportsManagementPage() {
   const [selectedReport, setSelectedReport] = React.useState<Report | null>(
@@ -52,10 +52,6 @@ export default function ReportsManagementPage() {
   // Handle report selection
   const handleSelectReport = (report: Report) => {
     setSelectedReport(report);
-    // form.reset({
-    //   status: report.status,
-    //   admin_notes: report.admin_notes || "",
-    // });
   };
 
   // Handle delete
@@ -101,7 +97,7 @@ export default function ReportsManagementPage() {
                 <SelectItem value="pending">En attente</SelectItem>
                 <SelectItem value="reviewed">Examiné</SelectItem>
                 <SelectItem value="resolved">Résolu</SelectItem>
-                <SelectItem value="dismissed">Rejeté</SelectItem>
+                <SelectItem value="rejected">Rejeté</SelectItem>
               </SelectContent>
             </Select>
           </div>

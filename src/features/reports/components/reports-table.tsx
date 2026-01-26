@@ -19,6 +19,7 @@ import {
   ChevronLeft,
   ChevronRight,
   Clock,
+  EyeIcon,
   MoreVertical,
   Search,
   Trash2,
@@ -44,7 +45,7 @@ const StatusBadge = ({ status }: { status: Report["status"] }) => {
       className: "bg-green-100 text-green-800",
       label: "Résolu",
     },
-    dismissed: {
+    rejected: {
       icon: XCircle,
       className: "bg-gray-100 text-gray-800",
       label: "Rejeté",
@@ -146,7 +147,8 @@ export default function ReportsTable({
                         handleSelectReport(report);
                       }}
                     >
-                      Voir les détails
+                      <EyeIcon className="w-4 h-4 mr-2" />
+                      Détails
                     </DropdownMenuItem>
                     <DropdownMenuItem
                       className="text-destructive"

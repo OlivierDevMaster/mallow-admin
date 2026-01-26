@@ -8,6 +8,7 @@ import {
   AlertDialogHeader,
   AlertDialogTitle,
 } from "@/components/ui/alert-dialog";
+import { useDeleteReport } from "../hooks/queries";
 
 type Props = {
   open: boolean;
@@ -19,8 +20,17 @@ export default function DeleteReportsDialog({
   setOpen,
   reportId,
 }: Props) {
+  const deleteMutation = useDeleteReport();
+
   const confirmDelete = () => {
-    setOpen(false);
+    if (!reportId) return;
+
+    try {
+      deleteMutation.mutateAsync(reportId);
+      setOpen(false);
+    } catch (error) {
+      console.error(error);
+    }
   };
 
   return (

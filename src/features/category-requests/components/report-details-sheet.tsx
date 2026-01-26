@@ -29,6 +29,7 @@ import {
 } from "@/components/ui/sheet";
 import { Textarea } from "@/components/ui/textarea";
 import { Report } from "@/types/models";
+import { useUpdateReport } from "@/features/reports/hooks/queries";
 
 type Props = {
   selectedReport: Report | null;
@@ -46,7 +47,7 @@ const formatDate = (dateString: string) => {
 };
 // Validation Schema
 const updateReportSchema = z.object({
-  status: z.enum(["pending", "reviewed", "resolved", "dismissed"]),
+  status: z.enum(["pending", "reviewed", "resolved", "rejected"]),
   admin_notes: z.string().optional(),
 });
 
@@ -56,6 +57,8 @@ export default function ReportDetailsSheet({
   selectedReport,
   setSelectedReport,
 }: Props) {
+  const updateMutation = useUpdateReport();
+
   const form = useForm<UpdateReportFormValues>({
     resolver: zodResolver(updateReportSchema),
     defaultValues: {
@@ -63,25 +66,22 @@ export default function ReportDetailsSheet({
       admin_notes: "",
     },
   });
-  // Handle form submission
+
   const onSubmit = (values: UpdateReportFormValues) => {
     if (!selectedReport) return;
 
-    // const updatedReports = reports.map((report) =>
-    //   report.id === selectedReport.id
-    //     ? {
-    //         ...report,
-    //         status: values.status,
-    //         admin_notes: values.admin_notes || null,
-    //         reviewed_by: "admin-1",
-    //         reviewed_at: new Date().toISOString(),
-    //         updated_at: new Date().toISOString(),
-    //       }
-    //     : report,
-    // );
-
-    // setReports(updatedReports);
-    setSelectedReport(null);
+    try {
+      updateMutation.mutateAsync({
+        id: selectedReport.id,
+        data: {
+          status: values.status,
+          admin_notes: values.admin_notes,
+        },
+      });
+      setSelectedReport(null);
+    } catch (error) {
+      console.error(error);
+    }
   };
 
   return (
@@ -177,7 +177,7 @@ export default function ReportDetailsSheet({
                             <SelectItem value="pending">En attente</SelectItem>
                             <SelectItem value="reviewed">Examiné</SelectItem>
                             <SelectItem value="resolved">Résolu</SelectItem>
-                            <SelectItem value="dismissed">Rejeté</SelectItem>
+                            <SelectItem value="rejected">Rejeté</SelectItem>
                           </SelectContent>
                         </Select>
                         {fieldState.invalid && (

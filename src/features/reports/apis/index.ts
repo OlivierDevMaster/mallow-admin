@@ -1,7 +1,7 @@
 import { Report, ReportUpdate } from "@/types/models";
 
 export interface GetReportsParams {
-  status?: "pending" | "reviewed" | "resolved" | "dismissed";
+  status?: "pending" | "reviewed" | "resolved" | "rejected";
   reported_type?: string;
   limit?: number;
   offset?: number;
