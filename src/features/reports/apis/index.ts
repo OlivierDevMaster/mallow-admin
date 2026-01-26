@@ -1,4 +1,4 @@
-import { ReportUpdate } from "@/types/models";
+import { Report, ReportUpdate } from "@/types/models";
 
 export interface GetReportsParams {
   status?: "pending" | "reviewed" | "resolved" | "dismissed";
