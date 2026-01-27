@@ -28,12 +28,12 @@ import {
   SheetTitle,
 } from "@/components/ui/sheet";
 import { Textarea } from "@/components/ui/textarea";
-import { Report } from "@/types/models";
+import { ReportWithRelations } from "@/types/models";
 import { useUpdateReport } from "@/features/reports/hooks/queries";
 
 type Props = {
-  selectedReport: Report | null;
-  setSelectedReport: (report: Report | null) => void;
+  selectedReport: ReportWithRelations | null;
+  setSelectedReport: (report: ReportWithRelations | null) => void;
 };
 
 const formatDate = (dateString: string) => {
@@ -105,12 +105,28 @@ export default function ReportDetailsSheet({
                   <h3 className="text-sm font-medium text-gray-700">
                     Signaleur
                   </h3>
-                  <p className="mt-1">John</p>
+                  <p className="mt-1">
+                    {selectedReport.sender.customer
+                      ? `${selectedReport.sender.customer.first_name} ${selectedReport.sender.customer.last_name}`
+                      : selectedReport.sender.user_name || "Utilisateur"}
+                  </p>
+                  {selectedReport.sender.customer && (
+                    <p className="mt-1 text-sm text-gray-500">
+                      {selectedReport.sender.customer.email}
+                    </p>
+                  )}
+                  <Badge variant="outline" className="mt-1">
+                    {selectedReport.sender.role}
+                  </Badge>
                 </div>
 
                 <div>
                   <h3 className="text-sm font-medium text-gray-700">Signalé</h3>
-                  <p className="mt-1">Doe</p>
+                  <p className="mt-1">
+                    {selectedReport.reported_entity
+                      ? selectedReport.reported_entity.name || selectedReport.reported_entity.type
+                      : "Non trouvé"}
+                  </p>
                   <Badge variant="outline" className="mt-1">
                     {selectedReport.reported_type}
                   </Badge>

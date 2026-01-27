@@ -13,7 +13,7 @@ import {
   SelectValue,
 } from "@/components/ui/select";
 import ReportDetailsSheet from "@/features/category-requests/components/report-details-sheet";
-import { Report } from "@/types/models";
+import { ReportWithRelations } from "@/types/models";
 import { GetReportsParams } from "@/features/reports/apis";
 import { usePaginatedReports } from "@/features/reports/hooks/use-paginated-reports";
 import DeleteReportsDialog from "@/features/reports/components/delete-reports-dialog";
@@ -21,7 +21,7 @@ import ReportsTable from "@/features/reports/components/reports-table";
 import ReportPagination from "@/features/reports/components/report-pagination";
 
 export default function ReportsManagementPage() {
-  const [selectedReport, setSelectedReport] = React.useState<Report | null>(
+  const [selectedReport, setSelectedReport] = React.useState<ReportWithRelations | null>(
     null,
   );
 
@@ -50,7 +50,7 @@ export default function ReportsManagementPage() {
   }, [searchQuery, statusFilter]);
 
   // Handle report selection
-  const handleSelectReport = (report: Report) => {
+  const handleSelectReport = (report: ReportWithRelations) => {
     setSelectedReport(report);
   };
 

@@ -26,6 +26,7 @@ export type ServiceCategoryRequestUpdate =
 // Reports
 export type Report = Tables<"reports">;
 export type ReportUpdate = TablesUpdate<"reports">;
+export type { ReportWithRelations } from "@/repositories/reports.repository";
 
 // Users
 export type User = Tables<"users">;

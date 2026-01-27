@@ -1,14 +1,14 @@
-import { Report, ReportUpdate } from "@/types/models";
+import { Report, ReportUpdate, ReportWithRelations } from "@/types/models";
 
 export interface GetReportsParams {
-  status?: "pending" | "reviewed" | "resolved" | "rejected";
+  status?: "pending" | "reviewed" | "resolved" | "rejected" | "all";
   reported_type?: string;
   limit?: number;
   offset?: number;
 }
 
 export interface GetReportsResponse {
-  data: Report[];
+  data: ReportWithRelations[];
   count: number;
 }
 

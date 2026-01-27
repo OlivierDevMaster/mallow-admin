@@ -6,7 +6,7 @@ import {
   TableHeader,
   TableRow,
 } from "@/components/ui/table";
-import { Report } from "@/types/models";
+import { ReportWithRelations } from "@/types/models";
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -77,9 +77,9 @@ const formatDate = (dateString: string) => {
 };
 
 type Props = {
-  reports: Report[];
+  reports: ReportWithRelations[];
   totalRecords: number;
-  handleSelectReport: (report: Report) => void;
+  handleSelectReport: (report: ReportWithRelations) => void;
   handleDeleteReport: (reportId: string) => void;
 };
 
@@ -117,9 +117,15 @@ export default function ReportsTable({
               onClick={() => handleSelectReport(report)}
             >
               <TableCell className="font-medium">
-                {/* {report.reporter_name} */}john
+                {report.sender.customer
+                  ? `${report.sender.customer.first_name} ${report.sender.customer.last_name}`
+                  : report.sender.user_name || "Utilisateur"}
               </TableCell>
-              <TableCell>{/* {report.reported_name} */}doe</TableCell>
+              <TableCell>
+                {report.reported_entity
+                  ? report.reported_entity.name || report.reported_entity.type
+                  : "Non trouvé"}
+              </TableCell>
               <TableCell>
                 <Badge variant="outline">{report.reported_type}</Badge>
               </TableCell>

@@ -12,7 +12,7 @@ import {
   GetReportsResponse,
   updateReport,
 } from "../apis";
-import { Report, ReportUpdate } from "@/types/models";
+import { Report, ReportUpdate, ReportWithRelations } from "@/types/models";
 
 // Query Keys
 export const reportsKeys = {
@@ -106,7 +106,7 @@ export function useOptimisticUpdateReport() {
           return {
             ...old,
             data: old.data.map((report) =>
-              (report as unknown as Report).id === id
+              report.id === id
                 ? {
                     ...report,
                     ...data,
