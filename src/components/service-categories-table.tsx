@@ -106,6 +106,7 @@ import {
   serviceCategorySchema,
   serviceCategoryStatusLabels,
   serviceCategoryPriorityLabels,
+  type ServiceCategory,
 } from "@/types/service-categories";
 
 // Create a separate component for the drag handle
@@ -158,7 +159,7 @@ const getPriorityColor = (priority: string) => {
   }
 };
 
-const columns: ColumnDef<typeof serviceCategorySchema._type>[] = [
+const columns: ColumnDef<ServiceCategory>[] = [
   {
     id: "drag",
     header: () => null,
@@ -332,7 +333,7 @@ const columns: ColumnDef<typeof serviceCategorySchema._type>[] = [
 function DraggableRow({
   row,
 }: {
-  row: Row<typeof serviceCategorySchema._type>;
+  row: Row<ServiceCategory>;
 }) {
   const { transform, transition, setNodeRef, isDragging } = useSortable({
     id: row.original.id,
@@ -361,7 +362,7 @@ function DraggableRow({
 export function ServiceCategoriesTable({
   data: initialData,
 }: {
-  data: (typeof serviceCategorySchema._type)[];
+  data: ServiceCategory[];
 }) {
   const [data, setData] = React.useState(() => initialData);
   const [rowSelection, setRowSelection] = React.useState({});
@@ -672,7 +673,7 @@ const chartConfig = {
 function ServiceCategoryViewer({
   item,
 }: {
-  item: typeof serviceCategorySchema._type;
+  item: ServiceCategory;
 }) {
   const isMobile = useIsMobile();
 

@@ -6,7 +6,7 @@ import {
   TableHeader,
   TableRow,
 } from "@/components/ui/table";
-import { ReportWithRelations } from "@/types/models";
+import { Report, ReportWithRelations } from "@/types/models";
 import {
   DropdownMenu,
   DropdownMenuContent,

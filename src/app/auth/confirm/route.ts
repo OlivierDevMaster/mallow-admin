@@ -25,7 +25,7 @@ export async function GET(request: NextRequest) {
         if (user?.email) {
           // Backup sync (trigger should handle this automatically)
           const { error } = await supabase
-            .from("profiles")
+            .from("profiles" as any)
             .update({ email: user.email.trim() })
             .eq("id", user.id);
 
